@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manara Bistro — Coastal Mediterranean Kitchen</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Manara Bistro home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 4L21 9H15L18 4Z" fill="currentColor" />
+            <rect x="14.5" y="10" width="7" height="4" rx="1" fill="currentColor" />
+            <path d="M13 15H23L25.5 29H10.5L13 15Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M6 31C9.5 29 12.5 32 16 30C19.5 28 22.5 32 26 30C28 29 29.5 29.5 30.5 30.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Manara Bistro</span>
+          <span class="brand-sub">Coastal Mediterranean</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#menu">Menu</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#cloud-status">Cloud Status</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm header-cta" href="#reserve">Reserve a Table</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Alexandria · Coastal Mediterranean Kitchen</p>
+          <h1>Wood-Fired Coastal Flavors, Served by the Sea.</h1>
+          <p class="hero-lead">
+            Inspired by Alexandria’s sunlit harbor and the Eastern Mediterranean hearth.
+            Wild-caught branzino, hand-ground spice blends, warm sourdough flatbreads, and
+            bright citrus plates — crafted fresh daily and backed by resilient Multi-AZ cloud infrastructure.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#reserve">Reserve a Table</a>
+            <a class="btn btn-outline" href="#menu">Explore Menu</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Opening hours and location">
+          <div class="hero-arch" aria-hidden="true"></div>
+          <p class="card-kicker">Visit the Dining Room</p>
+          <dl class="info-list">
+            <div>
+              <dt>Hours</dt>
+              <dd>Daily · 12:00 PM – 11:00 PM</dd>
+              <dd class="info-muted">Wood-fired dinner service from 5:30 PM</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>14 Corniche Promenade, Stanley Bay</dd>
+              <dd class="info-muted">Alexandria, Coastal Quarter</dd>
+            </div>
+            <div>
+              <dt>House Specialty</dt>
+              <dd>Whole Sayadeya Sea Bass &amp; Saffron Tagine</dd>
+            </div>
+          </dl>
+          <div class="hero-card-note">
+            <span class="dot dot-olive" aria-hidden="true"></span>
+            <span>Walk-ins welcome on the terrace</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Seasonal Menu</p>
+            <h2 id="menu-heading">From the Hearth &amp; Sea</h2>
+            <p class="section-desc">
+              Filter by course to explore our dishes, freshly served from the kitchen database.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter menu by category" id="menuFilters">
+            <button type="button" class="pill is-active" data-category="" aria-pressed="true">All</button>
+            <button type="button" class="pill" data-category="Starters" aria-pressed="false">Starters</button>
+            <button type="button" class="pill" data-category="Mains" aria-pressed="false">Mains</button>
+            <button type="button" class="pill" data-category="Desserts" aria-pressed="false">Desserts</button>
+            <button type="button" class="pill" data-category="Drinks" aria-pressed="false">Drinks</button>
+          </div>
+        </div>
+
+        <p class="status-note" id="menuMessage" role="status" aria-live="polite" hidden></p>
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="reserve" aria-labelledby="reserve-heading">
+      <div class="container">
+        <div class="section-head section-head-stacked">
+          <p class="eyebrow">Table Reservations</p>
+          <h2 id="reserve-heading">Reserve Your Evening at Manara</h2>
+          <p class="section-desc">
+            Every booking is validated and persisted in real time, tagged with the exact EC2 node and Availability Zone that served your request.
+          </p>
+        </div>
+
+        <div class="reserve-grid">
+          <div class="panel form-panel">
+            <h3>Book a Table</h3>
+            <p class="panel-sub">Instant confirmation for parties of 1 to 12 guests.</p>
+
+            <form id="reservationForm" novalidate>
+              <div class="field">
+                <label for="guestName">Guest Name</label>
+                <input
+                  id="guestName"
+                  name="guestName"
+                  type="text"
+                  maxlength="80"
+                  placeholder="e.g., Layla Hassan"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="partySize">Party Size</label>
+                  <select id="partySize" name="partySize" required>
+                    <option value="1">1 Guest</option>
+                    <option value="2" selected>2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option>
+                    <option value="6">6 Guests</option>
+                    <option value="7">7 Guests</option>
+                    <option value="8">8 Guests</option>
+                    <option value="9">9 Guests</option>
+                    <option value="10">10 Guests</option>
+                    <option value="11">11 Guests</option>
+                    <option value="12">12 Guests</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="reservationDate">Date</label>
+                  <input id="reservationDate" name="reservationDate" type="date" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="timeSlot">Time Slot</label>
+                <select id="timeSlot" name="timeSlot" required>
+                  <option value="12:30 PM">12:30 PM — Lunch</option>
+                  <option value="2:00 PM">2:00 PM — Late Lunch</option>
+                  <option value="6:00 PM">6:00 PM — Early Dinner</option>
+                  <option value="7:00 PM" selected>7:00 PM — Dinner</option>
+                  <option value="7:30 PM">7:30 PM — Dinner</option>
+                  <option value="8:00 PM">8:00 PM — Dinner</option>
+                  <option value="9:00 PM">9:00 PM — Late Dinner</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="specialRequest">Special Request <span class="optional">(optional)</span></label>
+                  <span class="char-count" id="charCount">0 / 200</span>
+                </div>
+                <textarea
+                  id="specialRequest"
+                  name="specialRequest"
+                  rows="3"
+                  maxlength="200"
+                  placeholder="Sea-view table, anniversary note, allergies..."
+                ></textarea>
+              </div>
+
+              <button class="btn btn-primary btn-block" id="submitReservationBtn" type="submit">
+                Confirm Reservation
+              </button>
+
+              <p class="form-feedback" id="reservationFeedback" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+
+          <div class="panel list-panel">
+            <div class="list-panel-head">
+              <div>
+                <h3>Live Confirmed Reservations</h3>
+                <p class="panel-sub">Most recent bookings synced across nodes.</p>
+              </div>
+              <span class="count-badge" id="reservationTotalBadge">0 Total</span>
+            </div>
+
+            <p class="status-note" id="reservationsMessage" role="status" aria-live="polite" hidden></p>
+            <ul class="reservation-list" id="reservationList" aria-live="polite"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cloud-strip" id="cloud-status" aria-labelledby="cloud-heading">
+      <div class="container">
+        <div class="cloud-head">
+          <div>
+            <p class="eyebrow eyebrow-light">Infrastructure · Live Multi-AZ Runtime</p>
+            <h2 id="cloud-heading">Manara Cloud Health &amp; Node Telemetry</h2>
+            <p class="cloud-sub">
+              Served behind CloudFront, AWS WAF, Application Load Balancer, Auto Scaling EC2, and Multi-AZ RDS PostgreSQL.
+            </p>
+          </div>
+          <button class="btn btn-light" id="refreshBtn" type="button">Refresh Node Status</button>
+        </div>
+
+        <div class="telemetry-grid">
+          <article class="telemetry-card">
+            <span class="telemetry-label">EC2 Instance ID</span>
+            <strong id="instanceId">Loading...</strong>
+          </article>
+          <article class="telemetry-card">
+            <span class="telemetry-label">Availability Zone</span>
+            <strong id="az">Loading...</strong>
+          </article>
+          <article class="telemetry-card">
+            <span class="telemetry-label">Database Tier</span>
+            <strong id="db">Loading...</strong>
+          </article>
+          <article class="telemetry-card">
+            <span class="telemetry-label">Total Visits</span>
+            <strong id="visits">0</strong>
+          </article>
+          <article class="telemetry-card">
+            <span class="telemetry-label">Menu Items</span>
+            <strong id="menuItemsCount">0</strong>
+          </article>
+          <article class="telemetry-card">
+            <span class="telemetry-label">Reservations</span>
+            <strong id="reservationsCount">0</strong>
+          </article>
+        </div>
+
+        <div class="cloud-foot">
+          <span id="meta">IMDSv2 verified · Zero-SSH via AWS Systems Manager Session Manager</span>
+          <span id="statusTimestamp" class="cloud-time">Checking node...</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Manara Bistro</strong>
+        <p class="footer-copy">Coastal Mediterranean Kitchen · Highly Available Multi-AZ Web Architecture on AWS</p>
+      </div>
+      <div class="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#cloud-status">Cloud Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        activeCategory: "",
+      };
+
+      const menuGrid = document.getElementById("menuGrid");
+      const menuMessage = document.getElementById("menuMessage");
+      const filterButtons = Array.from(document.querySelectorAll("#menuFilters .pill"));
+
+      const reservationForm = document.getElementById("reservationForm");
+      const guestNameInput = document.getElementById("guestName");
+      const partySizeInput = document.getElementById("partySize");
+      const reservationDateInput = document.getElementById("reservationDate");
+      const timeSlotInput = document.getElementById("timeSlot");
+      const specialRequestInput = document.getElementById("specialRequest");
+      const charCount = document.getElementById("charCount");
+      const submitBtn = document.getElementById("submitReservationBtn");
+      const reservationFeedback = document.getElementById("reservationFeedback");
+      const reservationList = document.getElementById("reservationList");
+      const reservationsMessage = document.getElementById("reservationsMessage");
+      const reservationTotalBadge = document.getElementById("reservationTotalBadge");
+
+      const refreshBtn = document.getElementById("refreshBtn");
+
+      function getLocalTodayIso() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return year + "-" + month + "-" + day;
+      }
+
+      function formatPrice(value) {
+        const num = Number(value);
+        if (!Number.isFinite(num)) return "$0.00";
+        return "$" + num.toFixed(2);
+      }
+
+      function clearElement(el) {
+        while (el.firstChild) {
+          el.removeChild(el.firstChild);
+        }
+      }
+
+      function showNote(el, text, isError) {
+        el.textContent = text;
+        el.hidden = !text;
+        el.classList.toggle("is-error", Boolean(isError));
+      }
+
+      function showFormFeedback(text, type) {
+        reservationFeedback.textContent = text;
+        reservationFeedback.hidden = !text;
+        reservationFeedback.className = "form-feedback" + (type ? " is-" + type : "");
+      }
+
+      function buildTagClass(tag) {
+        const lower = (tag || "").toLowerCase();
+        if (lower.includes("vegetarian") || lower.includes("gluten") || lower.includes("refresh")) {
+          return "dish-tag dish-tag-olive";
+        }
+        return "dish-tag dish-tag-terracotta";
+      }
+
+      function renderMenu(items) {
+        clearElement(menuGrid);
+
+        if (!items || items.length === 0) {
+          showNote(menuMessage, "No dishes found in this category.", false);
+          return;
+        }
+        showNote(menuMessage, "", false);
+
+        const fragment = document.createDocumentFragment();
+        items.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "dish-card";
+
+          const top = document.createElement("div");
+          top.className = "dish-top";
+
+          const titleWrap = document.createElement("div");
+          const cat = document.createElement("span");
+          cat.className = "dish-category";
+          cat.textContent = item.category;
+
+          const name = document.createElement("h3");
+          name.className = "dish-name";
+          name.textContent = item.name;
+
+          titleWrap.appendChild(cat);
+          titleWrap.appendChild(name);
+
+          const price = document.createElement("span");
+          price.className = "dish-price";
+          price.textContent = formatPrice(item.price);
+
+          top.appendChild(titleWrap);
+          top.appendChild(price);
+
+          const desc = document.createElement("p");
+          desc.className = "dish-desc";
+          desc.textContent = item.description;
+
+          card.appendChild(top);
+          card.appendChild(desc);
+
+          if (item.tag) {
+            const tag = document.createElement("span");
+            tag.className = buildTagClass(item.tag);
+            tag.textContent = item.tag;
+            card.appendChild(tag);
+          }
+
+          fragment.appendChild(card);
+        });
+
+        menuGrid.appendChild(fragment);
+      }
+
+      async function loadMenu(category) {
+        state.activeCategory = category;
+        filterButtons.forEach(function (btn) {
+          const active = btn.dataset.category === category;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        showNote(menuMessage, "Loading menu...", false);
+        try {
+          const url = category
+            ? "/api/menu?category=" + encodeURIComponent(category)
+            : "/api/menu";
+          const res = await fetch(url);
+          if (!res.ok) {
+            throw new Error("Menu request failed");
+          }
+          const data = await res.json();
+          renderMenu(data.items);
+        } catch {
+          clearElement(menuGrid);
+          showNote(menuMessage, "Unable to load the menu right now. Please try again shortly.", true);
+        }
+      }
+
+      function renderReservations(reservations, total) {
+        clearElement(reservationList);
+        const count = Number.isFinite(Number(total)) ? Number(total) : 0;
+        reservationTotalBadge.textContent = count + (count === 1 ? " Booking" : " Total");
+
+        if (!reservations || reservations.length === 0) {
+          showNote(
+            reservationsMessage,
+            "No reservations yet. Be the first to reserve a table tonight.",
+            false
+          );
+          return;
+        }
+        showNote(reservationsMessage, "", false);
+
+        const fragment = document.createDocumentFragment();
+        reservations.forEach(function (entry) {
+          const li = document.createElement("li");
+          li.className = "reservation-item";
+
+          const header = document.createElement("div");
+          header.className = "reservation-item-head";
+
+          const guest = document.createElement("strong");
+          guest.className = "reservation-guest";
+          guest.textContent = entry.guestName;
+
+          const party = document.createElement("span");
+          party.className = "reservation-party";
+          party.textContent = entry.partySize + (entry.partySize === 1 ? " guest" : " guests");
+
+          header.appendChild(guest);
+          header.appendChild(party);
+
+          const when = document.createElement("p");
+          when.className = "reservation-when";
+          when.textContent = entry.reservationDate + " · " + entry.timeSlot;
+
+          li.appendChild(header);
+          li.appendChild(when);
+
+          if (entry.specialRequest) {
+            const req = document.createElement("p");
+            req.className = "reservation-request";
+            req.textContent = "Note: " + entry.specialRequest;
+            li.appendChild(req);
+          }
+
+          const node = document.createElement("p");
+          node.className = "reservation-node";
+          const dot = document.createElement("span");
+          dot.className = "dot dot-terracotta";
+          dot.setAttribute("aria-hidden", "true");
+          const nodeText = document.createElement("span");
+          nodeText.textContent = "Served by " + entry.servedByInstance + " · " + entry.servedByAz;
+          node.appendChild(dot);
+          node.appendChild(nodeText);
+
+          li.appendChild(node);
+          fragment.appendChild(li);
+        });
+
+        reservationList.appendChild(fragment);
+      }
+
+      async function loadReservations() {
+        try {
+          const res = await fetch("/api/reservations");
+          if (!res.ok) {
+            throw new Error("Reservations request failed");
+          }
+          const data = await res.json();
+          renderReservations(data.reservations, data.total);
+        } catch {
+          clearElement(reservationList);
+          showNote(reservationsMessage, "Unable to load recent reservations right now.", true);
+        }
+      }
+
+      async function loadStatus() {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "Checking...";
+        try {
+          const res = await fetch("/api/status");
+          if (!res.ok) {
+            throw new Error("Status request failed");
+          }
+          const data = await res.json();
+          document.getElementById("instanceId").textContent = data.instanceId;
+          document.getElementById("az").textContent = data.availabilityZone;
+          document.getElementById("db").textContent = data.database;
+          document.getElementById("visits").textContent = String(data.totalVisits);
+          document.getElementById("menuItemsCount").textContent = String(data.menuItemsCount);
+          document.getElementById("reservationsCount").textContent = String(data.reservationsCount);
+
+          const checkedAt = data.timestamp ? new Date(data.timestamp) : new Date();
+          document.getElementById("statusTimestamp").textContent =
+            "Last checked: " + checkedAt.toLocaleTimeString();
+        } catch {
+          document.getElementById("db").textContent = "Status unavailable";
+          document.getElementById("statusTimestamp").textContent = "Unable to reach node status";
+        } finally {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = "Refresh Node Status";
+        }
+      }
+
+      async function handleReservationSubmit(event) {
+        event.preventDefault();
+        showFormFeedback("", "");
+
+        const payload = {
+          guestName: guestNameInput.value.trim(),
+          partySize: Number(partySizeInput.value),
+          reservationDate: reservationDateInput.value,
+          timeSlot: timeSlotInput.value,
+          specialRequest: specialRequestInput.value.trim(),
+        };
+
+        if (!payload.guestName) {
+          showFormFeedback("Please enter a guest name.", "error");
+          guestNameInput.focus();
+          return;
+        }
+        if (!payload.reservationDate) {
+          showFormFeedback("Please select a reservation date.", "error");
+          reservationDateInput.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Confirming...";
+        try {
+          const res = await fetch("/api/reservations", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+
+          if (!res.ok) {
+            showFormFeedback(data.error || "Could not complete your reservation.", "error");
+            return;
+          }
+
+          const saved = data.reservation;
+          showFormFeedback(
+            "Confirmed for " +
+              saved.guestName +
+              " (" +
+              saved.partySize +
+              " on " +
+              saved.reservationDate +
+              " at " +
+              saved.timeSlot +
+              ") · Handled by " +
+              saved.servedByInstance +
+              " (" +
+              saved.servedByAz +
+              ").",
+            "success"
+          );
+
+          guestNameInput.value = "";
+          specialRequestInput.value = "";
+          charCount.textContent = "0 / 200";
+          reservationDateInput.value = getLocalTodayIso();
+
+          await Promise.all([loadReservations(), loadStatus()]);
+        } catch {
+          showFormFeedback("Network error while saving reservation. Please try again.", "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Confirm Reservation";
+        }
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          loadMenu(btn.dataset.category);
+        });
+      });
+
+      specialRequestInput.addEventListener("input", function () {
+        charCount.textContent = specialRequestInput.value.length + " / 200";
+      });
+
+      reservationForm.addEventListener("submit", handleReservationSubmit);
+      refreshBtn.addEventListener("click", loadStatus);
+
+      reservationDateInput.value = getLocalTodayIso();
+      loadMenu("");
+      loadReservations();
+      loadStatus();
+    })();
+  </script>
+</body>
+</html>
